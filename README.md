@@ -81,9 +81,9 @@ Toàn bộ quy trình 3 tầng được đóng gói thành **Multi-Task Job (`ET
 
 <img width="1310" alt="Databricks ETL Pipeline Workflow" src="assets/databricks_workflow_pipeline.jpeg" />
 
-* **Bronze Layer (`02_bronze_layer_ingestion.ipynb`):** Nạp nguyên bản 9 bảng dữ liệu thô sang định dạng Delta Lake kèm siêu dữ liệu `ingest_time` để truy vết nguồn gốc.
-* **Silver Layer (`03_silver_layer_cleaning_rfm.ipynb`):** Khử trùng lặp, tổng hợp trước các chỉ số theo cấp độ đơn hàng (`order_id`), hợp nhất (denormalize) thành bảng phân tích trung tâm hơn 75 thuộc tính và tính toán các chỉ số **RFM**, **CLV**, chênh lệch thời gian giao hàng.
-* **Gold Layer (`04_gold_layer_aggregation.ipynb`):** Xuất 5 bảng tổng hợp chuyên biệt (*Overview, Time, Customer, Product, Geographic*) phục vụ trực quan hóa trên Tableau và đầu vào cho mô hình FP-Growth.
+* **Bronze Layer (`01_Bronze_Layer_Ingestion.ipynb`):** Nạp nguyên bản 9 bảng dữ liệu thô sang định dạng Delta Lake kèm siêu dữ liệu `ingest_time` để truy vết nguồn gốc.
+* **Silver Layer (`02_Silver_Layer_Transformation.ipynb`):** Khử trùng lặp, tổng hợp trước các chỉ số theo cấp độ đơn hàng (`order_id`), hợp nhất (denormalize) thành bảng phân tích trung tâm hơn 75 thuộc tính và tính toán các chỉ số **RFM**, **CLV**, chênh lệch thời gian giao hàng.
+* **Gold Layer (`03_Gold_Layer_Analytics.ipynb`):** Xuất 5 bảng tổng hợp chuyên biệt (*Overview, Time, Customer, Product, Geographic*) phục vụ trực quan hóa trên Tableau và đầu vào cho mô hình FP-Growth.
 
 
 Mô hình quan hệ thực thể (ERD) sau khi chuẩn hóa cấp độ dữ liệu:
@@ -373,8 +373,7 @@ Xem trực tiếp bộ dashboard tương tác đầy đủ trên **[Tableau Publ
 
 ### Dashboard 5 — Product Analysis
 
-<img width="1310" height="766" alt="Product Analysis Dashboard" src="assets/dashboard_5_product_analysis.jpg
-" />
+<img width="1310" height="766" alt="Product Analysis Dashboard" src="assets/dashboard_5_product_analysis.jpg"/>
 
 **Tác dụng:** Đánh giá hiệu suất 71 danh mục sản phẩm qua biểu đồ *Price vs Revenue*, *Treemap* cơ cấu doanh thu danh mục (**R$ 13,59M**, giá bán trung bình **R$ 124,9**), ma trận phân bổ theo bang, chênh lệch thời gian giao hàng thực tế so với dự kiến (**Avg Delivery Delay = -11,18 ngày**) và tỷ lệ phản hồi tích cực/tiêu cực (**Positive Sentiment Rate = 77,24%**)[cite: 8].
 
